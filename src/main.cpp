@@ -171,6 +171,27 @@ int main()
     });
     std::cout << "Елементи з терміном >= 20 днів: " << longLoanItems.size() << '\n';
 
+    // ────────────────────────────────────────────────────────────
+    // ЛР7: Крок 8. Наповнення в циклі та очищення clear() під ASan
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР7: Крок 8. Цикл наповнення та clear()");
+
+    Library cycleCatalog;
+    for (int i = 1; i <= 5; ++i) {
+        auto bItem = std::make_unique<Book>(
+            "INV-CYC-" + std::to_string(i),
+            "Book #" + std::to_string(i),
+            "Author " + std::to_string(i),
+            "",
+            2000 + i,
+            i);
+        bItem->addTag("batch");
+        cycleCatalog.addItem(std::move(bItem));
+    }
+    std::cout << "Розмір після циклу: " << cycleCatalog.size() << '\n';
+    cycleCatalog.clear();
+    std::cout << "Розмір після clear(): " << cycleCatalog.size() << '\n';
+
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;
 }

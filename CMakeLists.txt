@@ -98,7 +98,24 @@ target_include_directories(test_hierarchy PRIVATE src)
 target_link_libraries(test_hierarchy PRIVATE GTest::gtest_main)
 apply_warnings_and_sanitizers(test_hierarchy)
 
+add_executable(test_polymorphism
+    tests/test_polymorphism.cpp
+    src/book.cpp
+    src/TagList.cpp
+    src/Money.cpp
+    src/library.cpp
+    src/LibraryItem.cpp
+    src/Periodical.cpp
+    src/Newspaper.cpp
+    src/printCard.cpp
+)
+target_compile_features(test_polymorphism PRIVATE cxx_std_17)
+target_include_directories(test_polymorphism PRIVATE src)
+target_link_libraries(test_polymorphism PRIVATE GTest::gtest_main)
+apply_warnings_and_sanitizers(test_polymorphism)
+
 include(GoogleTest)
 gtest_discover_tests(test_operators)
 gtest_discover_tests(test_loan_reader)
 gtest_discover_tests(test_hierarchy)
+gtest_discover_tests(test_polymorphism)

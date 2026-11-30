@@ -16,6 +16,8 @@ public:
         items_.push_back(std::move(item));
     }
 
+    void clear() { items_.clear(); }
+
     std::size_t size() const { return items_.size(); }
     LibraryItem&       at(std::size_t i)       { return *items_.at(i); }
     const LibraryItem& at(std::size_t i) const { return *items_.at(i); }

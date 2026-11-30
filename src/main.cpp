@@ -306,6 +306,53 @@ int main()
 
     polyCatalog.printCatalog();
 
+
+    // ────────────────────────────────────────────────────────────
+    // ЛР7: Крок 5. Поліморфні операції над колекцією + клас-заглушка
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР7: Крок 5. Поліморфні операції та розширення");
+
+    // Локальний клас-заглушка, про який Library взагалі не знає
+    class AudioBookStub final : public LibraryItem {
+    public:
+        AudioBookStub(std::string id, std::string title, int year)
+            : LibraryItem(std::move(id), std::move(title), year) {}
+        std::string describe() const override {
+            return "[Аудіокнига-заглушка] ID: " + getInventoryId() + " | Назва: " + getTitle();
+        }
+        int loanDays() const override { return 30; }
+        Money dailyFine() const override { return Money(1, 25); }
+        std::unique_ptr<LibraryItem> clone() const override {
+            return std::make_unique<AudioBookStub>(*this);
+        }
+    };
+
+    Library opsLib;
+    opsLib.addItem(std::make_unique<Book>("INV-1", "Clean Code", "Robert C. Martin", "9780132350884", 2008, 2));
+    opsLib.addItem(std::make_unique<Periodical>("INV-2", "National Geographic", 2024, 5, "щомісячно"));
+    opsLib.addItem(std::make_unique<Newspaper>("INV-3", "The Times", 2024, "2024-05-15", 32));
+    opsLib.addItem(std::make_unique<AudioBookStub>("INV-4", "Dune (Audio)", 2021));
+
+    // 1. Сума денних штрафів: 2.50 + 5.00 + 10.00 + 1.25 = 18.75 грн
+    std::cout << "Сума денних штрафів: " << opsLib.totalDailyFine() << " грн\n";
+
+    // 2. Найдовший термін видачі (очікується AudioBookStub — 30 днів)
+    if (const LibraryItem* longest = opsLib.findLongestLoanItem()) {
+        std::cout << "Найдовша видача (" << longest->loanDays() << " дн.): "
+                  << longest->describe() << '\n';
+    }
+
+    // 3. Фільтр за предикатом (елементи з терміном видачі >= 20 днів)
+    auto longLoanItems = opsLib.filterDescriptions([](const LibraryItem& item) {
+        return item.loanDays() >= 20;
+    });
+    std::cout << "Елементи з терміном видачі >= 20 днів (" << longLoanItems.size() << "):\n";
+    for (const auto& desc : longLoanItems) {
+        std::cout << "  " << desc << '\n';
+    }
+
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;
+
+
 }

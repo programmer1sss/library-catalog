@@ -1,9 +1,12 @@
 #pragma once
 
-#include <vector>
-#include <memory>
+#include <functional>
 #include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
 #include "LibraryItem.h"
+#include "Money.h"
 
 class Library {
 public:
@@ -19,8 +22,13 @@ public:
 
     const std::vector<std::unique_ptr<LibraryItem>>& items() const { return items_; }
 
-    // ── Поліморфний вивід каталогу без перевірки типів (ЛР7, Крок 4) ──
     void printCatalog(std::ostream& os = std::cout) const;
+
+    // ── Поліморфні операції над усією колекцією (ЛР7, Крок 5) ──
+    Money totalDailyFine() const;
+    const LibraryItem* findLongestLoanItem() const;
+    std::vector<std::string> filterDescriptions(
+        const std::function<bool(const LibraryItem&)>& pred) const;
 
     void save(std::ostream& os) const;
     void load(std::istream& is);

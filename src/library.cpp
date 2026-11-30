@@ -11,6 +11,39 @@ void Library::printCatalog(std::ostream& os) const {
     }
 }
 
+Money Library::totalDailyFine() const {
+    Money sum(0, 0);
+    for (const auto& item : items_) {
+        sum += item->dailyFine();   // динамічний виклик
+    }
+    return sum;
+}
+
+const LibraryItem* Library::findLongestLoanItem() const {
+    if (items_.empty()) {
+        return nullptr;
+    }
+    const LibraryItem* best = items_[0].get();
+    for (std::size_t i = 1; i < items_.size(); ++i) {
+        if (items_[i]->loanDays() > best->loanDays()) {
+            best = items_[i].get();
+        }
+    }
+    return best;
+}
+
+std::vector<std::string> Library::filterDescriptions(
+    const std::function<bool(const LibraryItem&)>& pred) const
+{
+    std::vector<std::string> result;
+    for (const auto& item : items_) {
+        if (pred(*item)) {
+            result.push_back(item->describe());
+        }
+    }
+    return result;
+}
+
 void Library::save(std::ostream& os) const {
     for (const auto& p : items_) {
         if (auto* b = dynamic_cast<Book*>(p.get())) {

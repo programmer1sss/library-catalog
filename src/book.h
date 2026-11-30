@@ -3,6 +3,7 @@
 #include <string>
 #include <tuple>
 #include <iostream>
+#include <memory>
 #include "LibraryItem.h"
 #include "TagList.h"
 
@@ -17,8 +18,6 @@ public:
          int totalCopies);
     Book(std::string inventoryId, std::string title, int year);
 
-    // Сумісний конструктор без inventoryId (для тестів ЛР5).
-    // inventoryId генерується як "id-" + title.
     Book(std::string title,
          std::string author,
          std::string isbn,
@@ -29,16 +28,11 @@ public:
 
     ~Book() override = default;
 
-    // ── Власний describe() у Book ──
-    void describe() const {
-        std::cout << "Книга: " << getTitle()
-                  << " (автор: " << author_
-                  << ", ISBN: " << isbn_ << ")\n";
-    }
-
-    // ✅ РЯТУЄ ВІД ПРИХОВУВАННЯ: тепер обидві версії LibraryItem::describe
-    //    і Book::describe доступні через Book.
-    using LibraryItem::describe;
+    // ── Перевизначення чисто віртуального інтерфейсу (ЛР7) ──
+    std::string describe() const override;
+    int loanDays() const override;
+    Money dailyFine() const override;
+    std::unique_ptr<LibraryItem> clone() const override;
 
     const std::string& getAuthor() const;
     const std::string& getIsbn() const;
@@ -66,7 +60,6 @@ private:
     static bool isValidIsbn(const std::string& isbn);
 };
 
-// ── Порівняння Book ──
 inline bool operator==(const Book& lhs, const Book& rhs) {
     return lhs.getIsbn() == rhs.getIsbn();
 }
@@ -79,6 +72,5 @@ inline bool operator>(const Book& lhs, const Book& rhs)  { return rhs < lhs; }
 inline bool operator<=(const Book& lhs, const Book& rhs) { return !(rhs < lhs); }
 inline bool operator>=(const Book& lhs, const Book& rhs) { return !(lhs < rhs); }
 
-// ── Виведення / введення Book ──
 std::ostream& operator<<(std::ostream& os, const Book& b);
 std::istream& operator>>(std::istream& is, Book& b);

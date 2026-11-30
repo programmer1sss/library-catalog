@@ -18,6 +18,26 @@ Newspaper::Newspaper(std::string inventoryId,
         throw std::invalid_argument("Newspaper: pageCount must be > 0");
 }
 
+std::string Newspaper::describe() const {
+    return "[Газета] ID: " + getInventoryId()
+         + " | Назва: " + getTitle()
+         + " | Рік: " + std::to_string(getYear())
+         + " | Дата: " + issueDate_
+         + " | Сторінок: " + std::to_string(pageCount_);
+}
+
+int Newspaper::loanDays() const {
+    return 1;
+}
+
+Money Newspaper::dailyFine() const {
+    return Money(10, 0);
+}
+
+std::unique_ptr<LibraryItem> Newspaper::clone() const {
+    return std::make_unique<Newspaper>(*this);
+}
+
 std::ostream& operator<<(std::ostream& os, const Newspaper& n) {
     const auto saved = os.flags();
     os << n.getInventoryId() << ' '

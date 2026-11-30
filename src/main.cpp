@@ -252,29 +252,14 @@ int main()
     std::cout << "Newspaper thick?   " << (news.isThick() ? "так" : "ні") << '\n';
 
     // ────────────────────────────────────────────────────────────
-    // ЛР6: Крок 4a. Object slicing
+    // ЛР6: Крок 4b. Поліморфне видалення через virtual-деструктор
     // ────────────────────────────────────────────────────────────
-    printSeparator("ЛР6: Крок 4a. Object slicing");
-    Book origBook("INV-S1", "Slicing Test", "Test Author", "", 2000, 1);
-    byValue(origBook);
-
-    // ────────────────────────────────────────────────────────────
-    // ЛР6: Крок 4b. Експеримент: без virtual-деструктора — витік
-    // ────────────────────────────────────────────────────────────
-    printSeparator("ЛР6: Крок 4b. Небезпека відсутності virtual-деструктора");
+    printSeparator("ЛР6: Крок 4b. Видалення через LibraryItem*");
     {
         std::unique_ptr<LibraryItem> ptr = std::make_unique<Book>(
             "INV-X", "Danger Test", "Author", "", 2000, 1);
     }
     std::cout << "після видалення ptr через LibraryItem*\n";
-
-    // ────────────────────────────────────────────────────────────
-    // ЛР6: Крок 5. Приховування імен та using
-    // ────────────────────────────────────────────────────────────
-    printSeparator("ЛР6: Крок 5. Приховування імен (name hiding)");
-    Book demoBook("INV-D1", "Effective C++", "Scott Meyers", "", 2005, 1);
-    std::cout << "book.describe():   "; demoBook.describe();
-    std::cout << "book.describe(40): "; demoBook.describe(40);
 
     // ────────────────────────────────────────────────────────────
     // ЛР6: Крок 6. Композиція: Loan і Reader
@@ -292,6 +277,19 @@ int main()
     loan.setReturnDate("2024-05-20");
     std::cout << "Після повернення: " << loan << '\n';
     std::cout << "Видано? " << (loan.isReturned() ? "так" : "ні") << '\n';
+
+    // ────────────────────────────────────────────────────────────
+    // ЛР7: Крок 2 та Крок 3. Конкретні класи та printItem
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР7: Кроки 2–3. Динамічне зв'язування — printItem");
+
+    Book kobzar{"INV-B2", "Кобзар", "Тарас Шевченко", "", 1840, 2};
+    Periodical scienceWorld{"INV-P2", "Світ науки", 2026, 7, "щомісячно"};
+    Newspaper times{"INV-N2", "The Times", 2024, "2024-05-15", 32};
+
+    printItem(kobzar);        // виконається Book::describe
+    printItem(scienceWorld);  // виконається Periodical::describe
+    printItem(times);         // виконається Newspaper::describe
 
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;

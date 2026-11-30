@@ -1,6 +1,5 @@
 #pragma once
 
-#include <iostream>
 #include <memory>
 #include <string>
 #include "Money.h"
@@ -13,7 +12,8 @@ public:
     const std::string& getTitle() const       { return title_; }
     int getYear() const                       { return year_; }
 
-    virtual void describe(std::ostream& os = std::cout) const = 0;
+    // ── Чисто віртуальний інтерфейс (ЛР7) ──
+    virtual std::string describe() const = 0;
     virtual int loanDays() const = 0;
     virtual Money dailyFine() const = 0;
     virtual std::unique_ptr<LibraryItem> clone() const = 0;

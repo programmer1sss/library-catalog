@@ -2,6 +2,7 @@
 
 #include <string>
 #include <iostream>
+#include <memory>
 #include "LibraryItem.h"
 
 class Newspaper final : public LibraryItem {
@@ -12,6 +13,11 @@ public:
               std::string issueDate,
               int pageCount);
     ~Newspaper() override = default;
+
+    std::string describe() const override;
+    int loanDays() const override;
+    Money dailyFine() const override;
+    std::unique_ptr<LibraryItem> clone() const override;
 
     const std::string& getIssueDate() const { return issueDate_; }
     int getPageCount() const { return pageCount_; }

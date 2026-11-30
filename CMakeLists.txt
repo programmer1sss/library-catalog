@@ -74,6 +74,7 @@ add_executable(test_loan_reader
     src/Loan.cpp
     src/book.cpp
     src/TagList.cpp
+    src/Money.cpp
     src/LibraryItem.cpp
 )
 target_compile_features(test_loan_reader PRIVATE cxx_std_17)
@@ -85,6 +86,7 @@ add_executable(test_hierarchy
     tests/test_hierarchy.cpp
     src/book.cpp
     src/TagList.cpp
+    src/Money.cpp
     src/library.cpp
     src/LibraryItem.cpp
     src/Periodical.cpp

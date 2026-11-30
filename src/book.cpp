@@ -39,6 +39,27 @@ Book::Book(std::string inventoryId, std::string title, int year)
 {
 }
 
+std::string Book::describe() const {
+    return "[Книга] ID: " + getInventoryId()
+         + " | Назва: " + getTitle()
+         + " | Автор: " + author_
+         + " | ISBN: " + (isbn_.empty() ? "—" : isbn_)
+         + " | Рік: " + std::to_string(getYear())
+         + " | Доступно: " + std::to_string(available_) + "/" + std::to_string(totalCopies_);
+}
+
+int Book::loanDays() const {
+    return 21;
+}
+
+Money Book::dailyFine() const {
+    return Money(2, 50);
+}
+
+std::unique_ptr<LibraryItem> Book::clone() const {
+    return std::make_unique<Book>(*this);
+}
+
 const std::string& Book::getAuthor() const { return author_; }
 const std::string& Book::getIsbn() const { return isbn_; }
 int Book::getTotalCopies() const { return totalCopies_; }

@@ -2,10 +2,9 @@
 
 #include <string>
 #include <iostream>
+#include <memory>
 #include "LibraryItem.h"
 
-// Журнал / періодичне видання. Спадкоємець LibraryItem.
-// Додає власні поля: номер випуску та періодичність.
 class Periodical final : public LibraryItem {
 public:
     Periodical(std::string inventoryId,
@@ -15,18 +14,20 @@ public:
                std::string frequency);
     ~Periodical() override = default;
 
-    // Специфічні геттери
+    std::string describe() const override;
+    int loanDays() const override;
+    Money dailyFine() const override;
+    std::unique_ptr<LibraryItem> clone() const override;
+
     int getIssueNumber() const { return issueNumber_; }
     const std::string& getFrequency() const { return frequency_; }
 
-    // Специфічний метод
     bool isMonthly() const { return frequency_ == "щомісячно"; }
 
 private:
     int issueNumber_ = 0;
-    std::string frequency_;   // напр. "щомісячно", "щотижня", "щокварталу"
+    std::string frequency_;
 };
 
-// ── Виведення / введення ──
 std::ostream& operator<<(std::ostream& os, const Periodical& p);
 std::istream& operator>>(std::istream& is, Periodical& p);

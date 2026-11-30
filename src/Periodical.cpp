@@ -18,6 +18,26 @@ Periodical::Periodical(std::string inventoryId,
         throw std::invalid_argument("Periodical: empty frequency");
 }
 
+std::string Periodical::describe() const {
+    return "[Періодика] ID: " + getInventoryId()
+         + " | Назва: " + getTitle()
+         + " | Рік: " + std::to_string(getYear())
+         + " | Випуск №" + std::to_string(issueNumber_)
+         + " (" + frequency_ + ")";
+}
+
+int Periodical::loanDays() const {
+    return 7;
+}
+
+Money Periodical::dailyFine() const {
+    return Money(5, 0);
+}
+
+std::unique_ptr<LibraryItem> Periodical::clone() const {
+    return std::make_unique<Periodical>(*this);
+}
+
 std::ostream& operator<<(std::ostream& os, const Periodical& p) {
     const auto saved = os.flags();
     os << p.getInventoryId() << ' '

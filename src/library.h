@@ -19,6 +19,9 @@ public:
 
     const std::vector<std::unique_ptr<LibraryItem>>& items() const { return items_; }
 
+    // ── Поліморфний вивід каталогу без перевірки типів (ЛР7, Крок 4) ──
+    void printCatalog(std::ostream& os = std::cout) const;
+
     void save(std::ostream& os) const;
     void load(std::istream& is);
 

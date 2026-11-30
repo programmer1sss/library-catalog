@@ -291,6 +291,21 @@ int main()
     printItem(scienceWorld);  // виконається Periodical::describe
     printItem(times);         // виконається Newspaper::describe
 
+    // ────────────────────────────────────────────────────────────
+    // ЛР7: Крок 4. Поліморфна колекція на std::unique_ptr
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР7: Крок 4. Поліморфний каталог — printCatalog()");
+
+    Library polyCatalog;
+    polyCatalog.addItem(std::make_unique<Book>(
+        "INV-B10", "1984", "George Orwell", "9780451524935", 1949, 3));
+    polyCatalog.addItem(std::make_unique<Periodical>(
+        "INV-P10", "National Geographic", 2024, 5, "щомісячно"));
+    polyCatalog.addItem(std::make_unique<Newspaper>(
+        "INV-N10", "The Times", 2024, "2024-05-15", 32));
+
+    polyCatalog.printCatalog();
+
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;
 }

@@ -2,7 +2,14 @@
 #include "book.h"
 #include "Periodical.h"
 #include "Newspaper.h"
-#include <iomanip>  
+#include <iomanip>
+
+void Library::printCatalog(std::ostream& os) const {
+    for (const auto& item : items_) {
+        os << "  " << item->describe()
+           << " | термін: " << item->loanDays() << " дн.\n";
+    }
+}
 
 void Library::save(std::ostream& os) const {
     for (const auto& p : items_) {

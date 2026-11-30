@@ -1,5 +1,4 @@
 #include <gtest/gtest.h>
-#include <iostream>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -83,21 +82,20 @@ TEST(HierarchyTest, LibraryDestructionFreesAllElements) {
     SUCCEED();
 }
 
-// 5. using-оголошення повернуло обидва перевантаження describe
-TEST(HierarchyTest, UsingRestoresBothDescribeOverloads) {
-    Book b("ID-DESC", "Design Patterns", "GoF", "9780201633610", 1994, 2);
+// 5. Віртуальні методи describe(), loanDays(), dailyFine() та clone() працюють поліморфно
+TEST(HierarchyTest, VirtualMethodsAndCloneWorkPolymorphically) {
+    Book b("ID-POLY", "Design Patterns", "GoF", "9780201633610", 1994, 2);
+    b.addTag("patterns");
 
-    std::ostringstream captured;
-    std::streambuf* oldCout = std::cout.rdbuf(captured.rdbuf());
+    const LibraryItem& baseRef = b;
+    EXPECT_NE(baseRef.describe().find("Design Patterns"), std::string::npos);
+    EXPECT_EQ(baseRef.loanDays(), 21);
+    EXPECT_EQ(baseRef.dailyFine(), Money(2, 50));
 
-    b.describe();
-    b.describe(50);
-
-    std::cout.rdbuf(oldCout);
-
-    const std::string out = captured.str();
-    EXPECT_NE(out.find("Design Patterns"), std::string::npos);
-    EXPECT_NE(out.find("50"), std::string::npos);
+    std::unique_ptr<LibraryItem> copy = baseRef.clone();
+    ASSERT_NE(copy, nullptr);
+    EXPECT_EQ(copy->getInventoryId(), "ID-POLY");
+    EXPECT_EQ(copy->describe(), baseRef.describe());
 }
 
 // 6. Вибірка за роком працює однаково для книжки й періодичного видання

@@ -81,6 +81,22 @@ target_include_directories(test_loan_reader PRIVATE src)
 target_link_libraries(test_loan_reader PRIVATE GTest::gtest_main)
 apply_warnings_and_sanitizers(test_loan_reader)
 
+add_executable(test_hierarchy
+    tests/test_hierarchy.cpp
+    src/book.cpp
+    src/TagList.cpp
+    src/library.cpp
+    src/LibraryItem.cpp
+    src/Periodical.cpp
+    src/Newspaper.cpp
+    src/printCard.cpp
+)
+target_compile_features(test_hierarchy PRIVATE cxx_std_17)
+target_include_directories(test_hierarchy PRIVATE src)
+target_link_libraries(test_hierarchy PRIVATE GTest::gtest_main)
+apply_warnings_and_sanitizers(test_hierarchy)
+
 include(GoogleTest)
 gtest_discover_tests(test_operators)
 gtest_discover_tests(test_loan_reader)
+gtest_discover_tests(test_hierarchy)

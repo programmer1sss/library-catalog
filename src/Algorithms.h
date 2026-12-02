@@ -34,9 +34,9 @@ std::size_t countIf(const Container& container, Predicate pred) {
     return count;
 }
 
-// 3. Виведення всіх елементів контейнера:
-//    - арифметичні типи (числа) виводяться через кому в один рядок;
-//    - решта типів (об'єкти, рядки) — по одному на рядок.
+// 3. Виведення всіх елементів контейнера (загальний шаблон):
+//    - арифметичні типи виводяться через кому в один рядок;
+//    - решта типів — по одному на рядок.
 template <typename Container>
 void printAll(const Container& container, std::ostream& os = std::cout) {
     using ElemType = std::decay_t<decltype(*container.begin())>;
@@ -56,6 +56,21 @@ void printAll(const Container& container, std::ostream& os = std::cout) {
             os << item << '\n';
         }
     }
+}
+
+// Повна спеціалізація printAll для Catalog<bool> (ЛР8, Крок 7):
+// виводить «так» і «ні» замість «1» та «0».
+template <>
+inline void printAll<Catalog<bool>>(const Catalog<bool>& container, std::ostream& os) {
+    bool first = true;
+    for (bool item : container) {
+        if (!first) {
+            os << ", ";
+        }
+        os << (item ? "так" : "ні");
+        first = false;
+    }
+    os << '\n';
 }
 
 // 4. Перетворення елементів контейнера в новий Catalog<ResultType>.

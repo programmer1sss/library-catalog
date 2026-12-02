@@ -342,6 +342,21 @@ int main()
     });
     std::cout << "reduce(shelf, усього примірників): " << totalCopies << '\n';
 
+    // ────────────────────────────────────────────────────────────
+    // ЛР8: Крок 7. Повна спеціалізація printAll<Catalog<bool>>
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР8: Крок 7. Повна спеціалізація для Catalog<bool>");
+
+    Catalog<bool> availability = transformTo(shelf, [](const Book& bk) {
+        return bk.isAvailable();
+    });
+
+    std::cout << "printAll(Catalog<int>) [загальний шаблон]:   ";
+    printAll(nums);
+
+    std::cout << "printAll(Catalog<bool>) [спеціалізація]:     ";
+    printAll(availability);
+
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;
 }

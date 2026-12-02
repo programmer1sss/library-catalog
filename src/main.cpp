@@ -258,7 +258,6 @@ int main()
         std::cout << capCatalog.capacity() << (i < 9 ? ' ' : '\n');
     }
 
-    // Перевірка глибокого копіювання та переміщення (Rule of Five) під ASan
     Catalog<Book> copiedCatalog = capCatalog;
     Catalog<Book> assignedCatalog;
     assignedCatalog = copiedCatalog;
@@ -283,12 +282,65 @@ int main()
     }
     std::cout << '\n';
 
-    // Перевірка роботи шаблонних алгоритмів з Algorithms.h поверх Catalog<Book>
-    std::sort(capCatalog.begin(), capCatalog.end());
-    std::size_t after2005 = countIf(capCatalog, [](const Book& bk) {
-        return bk.getYear() > 2005;
+    std::size_t stdCountEven = std::count_if(c.begin(), c.end(), [](int x) {
+        return x % 2 == 0;
     });
-    std::cout << "Книг у capCatalog після 2005 року: " << after2005 << '\n';
+    std::cout << "Парних елементів (std::count_if): " << stdCountEven << '\n';
+
+    // ────────────────────────────────────────────────────────────
+    // ЛР8: Крок 5. П'ять шаблонних функцій (Catalog<int> та Catalog<Book>)
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР8: Крок 5. Алгоритми над Catalog<int> і Catalog<Book>");
+
+    Catalog<int> nums;
+    for (int v : {3, 7, 10, 15}) {
+        nums.add(v);
+    }
+
+    Catalog<Book> shelf;
+    shelf.add(Book("INV-S1", "1984", "George Orwell", "9780451524935", 1949, 3));
+    shelf.add(Book("INV-S2", "The Hobbit", "J.R.R. Tolkien", "9780547928227", 1937, 2));
+    shelf.add(Book("INV-S3", "Clean Code", "Robert C. Martin", "9780132350884", 2008, 4));
+
+    // 1. printAll
+    std::cout << "printAll(Catalog<int>): ";
+    printAll(nums, std::cout, ", ");
+    std::cout << "printAll(Catalog<Book>):\n";
+    printAll(shelf);
+
+    // 2. findIf
+    if (const int* firstEven = findIf(nums, [](int x) { return x % 2 == 0; })) {
+        std::cout << "findIf(nums, парне): " << *firstEven << '\n';
+    }
+    if (const Book* modernBook = findIf(shelf, [](const Book& bk) { return bk.getYear() > 2000; })) {
+        std::cout << "findIf(shelf, >2000): " << modernBook->getTitle() << '\n';
+    }
+
+    // 3. countIf
+    std::cout << "countIf(nums, >5): "
+              << countIf(nums, [](int x) { return x > 5; }) << '\n';
+    std::cout << "countIf(shelf, до 1950): "
+              << countIf(shelf, [](const Book& bk) { return bk.isOlderThan(1950); }) << '\n';
+
+    // 4. transformTo
+    Catalog<int> doubled = transformTo(nums, [](int x) { return x * 2; });
+    std::cout << "transformTo(nums, x*2): ";
+    printAll(doubled, std::cout, " ");
+
+    Catalog<std::string> titles = transformTo(shelf, [](const Book& bk) {
+        return bk.getTitle();
+    });
+    std::cout << "transformTo(shelf, назва): ";
+    printAll(titles, std::cout, " | ");
+
+    // 5. reduce
+    int totalSum = reduce(nums, 0, [](int acc, int x) { return acc + x; });
+    std::cout << "reduce(nums, сума): " << totalSum << '\n';
+
+    int totalCopies = reduce(shelf, 0, [](int acc, const Book& bk) {
+        return acc + bk.getTotalCopies();
+    });
+    std::cout << "reduce(shelf, усього примірників): " << totalCopies << '\n';
 
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;

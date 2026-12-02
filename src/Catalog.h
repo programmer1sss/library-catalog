@@ -8,6 +8,10 @@
 
 template <typename T>
 class Catalog {
+    static_assert(std::is_copy_constructible_v<T> ||
+                  std::is_move_constructible_v<T>,
+                  "Catalog<T>: T має бути копійовним або переміщуваним");
+
 public:
     // ── Вкладені псевдоніми типів для сумісності зі стандартною бібліотекою ──
     using value_type     = T;
@@ -91,7 +95,7 @@ public:
         swap(lhs.capacity_, rhs.capacity_);
     }
 
-    // ── Ітератори для діапазонного циклу та стандартних алгоритмів (Крок 4) ──
+    // ── Ітератори для діапазонного циклу та стандартних алгоритмів ──
     iterator begin() noexcept { return data_; }
     iterator end() noexcept   { return data_ + size_; }
 

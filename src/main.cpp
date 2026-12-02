@@ -288,9 +288,9 @@ int main()
     std::cout << "Парних елементів (std::count_if): " << stdCountEven << '\n';
 
     // ────────────────────────────────────────────────────────────
-    // ЛР8: Крок 5. П'ять шаблонних функцій (Catalog<int> та Catalog<Book>)
+    // ЛР8: Крок 5–6. П'ять шаблонних функцій (Catalog<int> та Catalog<Book>)
     // ────────────────────────────────────────────────────────────
-    printSeparator("ЛР8: Крок 5. Алгоритми над Catalog<int> і Catalog<Book>");
+    printSeparator("ЛР8: Крок 5–6. Алгоритми над Catalog<int> і Catalog<Book>");
 
     Catalog<int> nums;
     for (int v : {3, 7, 10, 15}) {
@@ -302,9 +302,9 @@ int main()
     shelf.add(Book("INV-S2", "The Hobbit", "J.R.R. Tolkien", "9780547928227", 1937, 2));
     shelf.add(Book("INV-S3", "Clean Code", "Robert C. Martin", "9780132350884", 2008, 4));
 
-    // 1. printAll
+    // 1. printAll (числа — через кому в один рядок; об'єкти — по одному на рядок)
     std::cout << "printAll(Catalog<int>): ";
-    printAll(nums, std::cout, ", ");
+    printAll(nums);
     std::cout << "printAll(Catalog<Book>):\n";
     printAll(shelf);
 
@@ -325,13 +325,13 @@ int main()
     // 4. transformTo
     Catalog<int> doubled = transformTo(nums, [](int x) { return x * 2; });
     std::cout << "transformTo(nums, x*2): ";
-    printAll(doubled, std::cout, " ");
+    printAll(doubled);
 
     Catalog<std::string> titles = transformTo(shelf, [](const Book& bk) {
         return bk.getTitle();
     });
-    std::cout << "transformTo(shelf, назва): ";
-    printAll(titles, std::cout, " | ");
+    std::cout << "transformTo(shelf, назва):\n";
+    printAll(titles);
 
     // 5. reduce
     int totalSum = reduce(nums, 0, [](int acc, int x) { return acc + x; });

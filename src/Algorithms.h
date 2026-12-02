@@ -7,7 +7,6 @@
 #include "Catalog.h"
 
 // 1. Пошук першого елемента в контейнері, що задовольняє предикат.
-// Повертає вказівник на знайдений елемент або nullptr, якщо такого немає.
 template <typename Container, typename Predicate>
 auto findIf(Container& container, Predicate pred) -> decltype(&(*container.begin())) {
     for (auto& item : container) {
@@ -18,7 +17,6 @@ auto findIf(Container& container, Predicate pred) -> decltype(&(*container.begin
     return nullptr;
 }
 
-// Зворотна сумісність із попереднім ім'ям з Кроку 1
 template <typename Container, typename Predicate>
 auto findFirstIf(Container& container, Predicate pred) -> decltype(&(*container.begin())) {
     return findIf(container, std::move(pred));
@@ -36,18 +34,28 @@ std::size_t countIf(const Container& container, Predicate pred) {
     return count;
 }
 
-// 3. Виведення всіх елементів контейнера в потік.
+// 3. Виведення всіх елементів контейнера:
+//    - арифметичні типи (числа) виводяться через кому в один рядок;
+//    - решта типів (об'єкти, рядки) — по одному на рядок.
 template <typename Container>
-void printAll(const Container& container, std::ostream& os = std::cout, const char* sep = "\n") {
-    bool first = true;
-    for (const auto& item : container) {
-        if (!first) {
-            os << sep;
+void printAll(const Container& container, std::ostream& os = std::cout) {
+    using ElemType = std::decay_t<decltype(*container.begin())>;
+
+    if constexpr (std::is_arithmetic_v<ElemType>) {
+        bool first = true;
+        for (const auto& item : container) {
+            if (!first) {
+                os << ", ";
+            }
+            os << item;
+            first = false;
         }
-        os << item;
-        first = false;
+        os << '\n';
+    } else {
+        for (const auto& item : container) {
+            os << item << '\n';
+        }
     }
-    os << '\n';
 }
 
 // 4. Перетворення елементів контейнера в новий Catalog<ResultType>.

@@ -23,7 +23,6 @@ function(apply_warnings_and_sanitizers target)
     endif()
 endfunction()
 
-# Бібліотека проєкту (включає заголовки шаблонів Catalog.h та Algorithms.h)
 add_library(library_core STATIC
     src/book.cpp
     src/TagList.cpp
@@ -57,7 +56,13 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-foreach(test_target test_operators test_loan_reader test_hierarchy test_polymorphism)
+foreach(test_target
+    test_operators
+    test_loan_reader
+    test_hierarchy
+    test_polymorphism
+    test_templates
+)
     add_executable(${test_target} tests/${test_target}.cpp)
     target_link_libraries(${test_target} PRIVATE library_core GTest::gtest_main)
     apply_warnings_and_sanitizers(${test_target})
@@ -68,3 +73,4 @@ gtest_discover_tests(test_operators)
 gtest_discover_tests(test_loan_reader)
 gtest_discover_tests(test_hierarchy)
 gtest_discover_tests(test_polymorphism)
+gtest_discover_tests(test_templates)

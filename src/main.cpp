@@ -16,6 +16,8 @@
 #include "printCard.h"
 #include "Reader.h"
 #include "Loan.h"
+#include "Catalog.h"
+#include "Algorithms.h"
 
 void print(const Book &b)
 {
@@ -191,6 +193,52 @@ int main()
     std::cout << "Розмір після циклу: " << cycleCatalog.size() << '\n';
     cycleCatalog.clear();
     std::cout << "Розмір після clear(): " << cycleCatalog.size() << '\n';
+
+    // ────────────────────────────────────────────────────────────
+    // ЛР8: Крок 1. Шаблонні алгоритми findFirstIf та countIf
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР8: Крок 1. Шаблонні алгоритми (Algorithms.h)");
+
+    if (const Book* found = findFirstIf(catalog, [](const Book& bk) {
+            return bk.isOlderThan(1950);
+        })) {
+        std::cout << "Перша книга до 1950 року: " << found->getTitle()
+                  << " (" << found->getYear() << ")\n";
+    }
+
+    std::size_t availableCount = countIf(catalog, [](const Book& bk) {
+        return bk.isAvailable();
+    });
+    std::cout << "Кількість доступних найменувань у каталозі: " << availableCount << '\n';
+
+
+    // ────────────────────────────────────────────────────────────
+    // ЛР8: Крок 2. Каркас шаблону Catalog<T>
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР8: Крок 2. Шаблонний контейнер Catalog<T>");
+
+    Catalog<int> intCatalog;
+    intCatalog.add(10);
+    intCatalog.add(20);
+
+    Catalog<std::string> strCatalog;
+    strCatalog.add("Алгоритми");
+    strCatalog.add("Структури даних");
+
+    Catalog<Book> bookCatalog;
+    bookCatalog.add(Book("INV-C1", "1984", "George Orwell", "9780451524935", 1949, 3));
+    bookCatalog.add(Book("INV-C2", "The Hobbit", "J.R.R. Tolkien", "9780547928227", 1937, 2));
+
+    std::cout << "intCatalog.size()  = " << intCatalog.size() << '\n';
+    std::cout << "strCatalog.size()  = " << strCatalog.size() << '\n';
+    std::cout << "bookCatalog.size() = " << bookCatalog.size() << '\n';
+
+    Catalog<int> emptyCatalog;
+    try {
+        (void)emptyCatalog.at(5);
+    } catch (const std::out_of_range& ex) {
+        std::cout << "Очікуваний виняток на порожньому каталозі: " << ex.what() << '\n';
+    }
 
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;

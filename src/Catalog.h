@@ -9,6 +9,11 @@
 template <typename T>
 class Catalog {
 public:
+    // ── Вкладені псевдоніми типів для сумісності зі стандартною бібліотекою ──
+    using value_type     = T;
+    using iterator       = T*;
+    using const_iterator = const T*;
+
     // ── Конструктор за замовчуванням ──
     Catalog() noexcept = default;
 
@@ -85,6 +90,15 @@ public:
         swap(lhs.size_, rhs.size_);
         swap(lhs.capacity_, rhs.capacity_);
     }
+
+    // ── Ітератори для діапазонного циклу та стандартних алгоритмів (Крок 4) ──
+    iterator begin() noexcept { return data_; }
+    iterator end() noexcept   { return data_ + size_; }
+
+    const_iterator begin() const noexcept  { return data_; }
+    const_iterator end() const noexcept    { return data_ + size_; }
+    const_iterator cbegin() const noexcept { return data_; }
+    const_iterator cend() const noexcept   { return data_ + size_; }
 
     // ── Додавання елементів (з подвоєнням місткості починаючи з 4) ──
     void add(const T& item) {

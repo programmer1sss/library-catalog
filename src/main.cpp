@@ -266,6 +266,30 @@ int main()
     std::cout << "copiedCatalog.size() = " << copiedCatalog.size()
               << ", movedCatalog.size() = " << movedCatalog.size() << '\n';
 
+    // ────────────────────────────────────────────────────────────
+    // ЛР8: Крок 4. Ітератори, range-based for та стандартні алгоритми
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР8: Крок 4. Ітератори та std::sort у Catalog<T>");
+
+    Catalog<int> c;
+    for (int v : {5, 1, 4}) {
+        c.add(v);
+    }
+
+    std::sort(c.begin(), c.end());
+    std::cout << "Відсортований Catalog<int>: ";
+    for (const auto& v : c) {
+        std::cout << v << ' ';
+    }
+    std::cout << '\n';
+
+    // Перевірка роботи шаблонних алгоритмів з Algorithms.h поверх Catalog<Book>
+    std::sort(capCatalog.begin(), capCatalog.end());
+    std::size_t after2005 = countIf(capCatalog, [](const Book& bk) {
+        return bk.getYear() > 2005;
+    });
+    std::cout << "Книг у capCatalog після 2005 року: " << after2005 << '\n';
+
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;
 }

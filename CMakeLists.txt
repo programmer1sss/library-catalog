@@ -23,8 +23,8 @@ function(apply_warnings_and_sanitizers target)
     endif()
 endfunction()
 
-add_executable(book_demo
-    src/main.cpp
+# Бібліотека проєкту (включає заголовки шаблонів Catalog.h та Algorithms.h)
+add_library(library_core STATIC
     src/book.cpp
     src/TagList.cpp
     src/Money.cpp
@@ -35,9 +35,15 @@ add_executable(book_demo
     src/printCard.cpp
     src/Reader.cpp
     src/Loan.cpp
+    src/Catalog.h
+    src/Algorithms.h
 )
-target_compile_features(book_demo PRIVATE cxx_std_17)
-target_include_directories(book_demo PRIVATE src)
+target_compile_features(library_core PUBLIC cxx_std_17)
+target_include_directories(library_core PUBLIC src)
+apply_warnings_and_sanitizers(library_core)
+
+add_executable(book_demo src/main.cpp)
+target_link_libraries(book_demo PRIVATE library_core)
 apply_warnings_and_sanitizers(book_demo)
 
 enable_testing()
@@ -51,68 +57,11 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(test_operators
-    tests/test_operators.cpp
-    src/Money.cpp
-    src/book.cpp
-    src/TagList.cpp
-    src/LibraryItem.cpp
-    src/Periodical.cpp
-    src/Newspaper.cpp
-    src/printCard.cpp
-    src/Reader.cpp
-    src/Loan.cpp
-)
-target_compile_features(test_operators PRIVATE cxx_std_17)
-target_include_directories(test_operators PRIVATE src)
-target_link_libraries(test_operators PRIVATE GTest::gtest_main)
-apply_warnings_and_sanitizers(test_operators)
-
-add_executable(test_loan_reader
-    tests/test_loan_reader.cpp
-    src/Reader.cpp
-    src/Loan.cpp
-    src/book.cpp
-    src/TagList.cpp
-    src/Money.cpp
-    src/LibraryItem.cpp
-)
-target_compile_features(test_loan_reader PRIVATE cxx_std_17)
-target_include_directories(test_loan_reader PRIVATE src)
-target_link_libraries(test_loan_reader PRIVATE GTest::gtest_main)
-apply_warnings_and_sanitizers(test_loan_reader)
-
-add_executable(test_hierarchy
-    tests/test_hierarchy.cpp
-    src/book.cpp
-    src/TagList.cpp
-    src/Money.cpp
-    src/library.cpp
-    src/LibraryItem.cpp
-    src/Periodical.cpp
-    src/Newspaper.cpp
-    src/printCard.cpp
-)
-target_compile_features(test_hierarchy PRIVATE cxx_std_17)
-target_include_directories(test_hierarchy PRIVATE src)
-target_link_libraries(test_hierarchy PRIVATE GTest::gtest_main)
-apply_warnings_and_sanitizers(test_hierarchy)
-
-add_executable(test_polymorphism
-    tests/test_polymorphism.cpp
-    src/book.cpp
-    src/TagList.cpp
-    src/Money.cpp
-    src/library.cpp
-    src/LibraryItem.cpp
-    src/Periodical.cpp
-    src/Newspaper.cpp
-    src/printCard.cpp
-)
-target_compile_features(test_polymorphism PRIVATE cxx_std_17)
-target_include_directories(test_polymorphism PRIVATE src)
-target_link_libraries(test_polymorphism PRIVATE GTest::gtest_main)
-apply_warnings_and_sanitizers(test_polymorphism)
+foreach(test_target test_operators test_loan_reader test_hierarchy test_polymorphism)
+    add_executable(${test_target} tests/${test_target}.cpp)
+    target_link_libraries(${test_target} PRIVATE library_core GTest::gtest_main)
+    apply_warnings_and_sanitizers(${test_target})
+endforeach()
 
 include(GoogleTest)
 gtest_discover_tests(test_operators)

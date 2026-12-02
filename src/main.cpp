@@ -16,8 +16,8 @@
 #include "printCard.h"
 #include "Reader.h"
 #include "Loan.h"
-#include "Catalog.h"
 #include "Algorithms.h"
+#include "Catalog.h"
 
 void print(const Book &b)
 {
@@ -211,7 +211,6 @@ int main()
     });
     std::cout << "Кількість доступних найменувань у каталозі: " << availableCount << '\n';
 
-
     // ────────────────────────────────────────────────────────────
     // ЛР8: Крок 2. Каркас шаблону Catalog<T>
     // ────────────────────────────────────────────────────────────
@@ -239,6 +238,33 @@ int main()
     } catch (const std::out_of_range& ex) {
         std::cout << "Очікуваний виняток на порожньому каталозі: " << ex.what() << '\n';
     }
+
+    // ────────────────────────────────────────────────────────────
+    // ЛР8: Крок 3. Власне сховище, Rule of Five та зростання місткості
+    // ────────────────────────────────────────────────────────────
+    printSeparator("ЛР8: Крок 3. Місткість та Rule of Five у Catalog<T>");
+
+    Catalog<Book> capCatalog;
+    std::cout << "Послідовність місткостей (9 елементів): ";
+    for (int i = 1; i <= 9; ++i) {
+        Book item("INV-CAP-" + std::to_string(i),
+                  "Title " + std::to_string(i),
+                  "Author " + std::to_string(i),
+                  "",
+                  2000 + i,
+                  1);
+        item.addTag("tag-" + std::to_string(i));
+        capCatalog.add(std::move(item));
+        std::cout << capCatalog.capacity() << (i < 9 ? ' ' : '\n');
+    }
+
+    // Перевірка глибокого копіювання та переміщення (Rule of Five) під ASan
+    Catalog<Book> copiedCatalog = capCatalog;
+    Catalog<Book> assignedCatalog;
+    assignedCatalog = copiedCatalog;
+    Catalog<Book> movedCatalog = std::move(assignedCatalog);
+    std::cout << "copiedCatalog.size() = " << copiedCatalog.size()
+              << ", movedCatalog.size() = " << movedCatalog.size() << '\n';
 
     printSeparator("ДЕМОНСТРАЦІЯ ЗАВЕРШЕНА");
     return 0;
